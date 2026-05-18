@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Partij voor Welzijn en Sport (PWS) - Samen gezond, samen sterk.</title>
+    <style>
+        /* CSS Variabelen voor eenvoudige kleuraanpassingen */
+        :root {
+            --primary-color: #1b4d3e; /* Diepgroen (welzijn & sport) */
+            --accent-color: #e65c40;  /* Warm rood/oranje (sociale betrokkenheid) */
+            --bg-light: #f4f7f5;      /* Zachte achtergrondkleur */
+            --text-dark: #2d3748;     /* Donkere tekst */
+            --text-light: #ffffff;    /* Lichte tekst */
+        }
+
+        /* Algemene Stijlen */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 85%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Navigatiebalk */
+        header {
+            background-color: var(--text-light);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--accent-color);
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Hero Sectie */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #2e7d66 100%);
+            color: var(--text-light);
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            max-width: 800px;
+            margin: 0 auto 30px auto;
+            opacity: 0.9;
+        }
+
+        .slogan {
+            display: inline-block;
+            background-color: var(--accent-color);
+            padding: 10px 25px;
+            font-size: 22px;
+            font-weight: bold;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Info & Ideologie Sectie */
+        .intro-section {
+            padding: 80px 0;
+            background-color: var(--text-light);
+            text-align: center;
+        }
+
+        .intro-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 40px;
+            text-align: left;
+        }
+
+        .intro-card {
+            background-color: var(--bg-light);
+            padding: 30px;
+            border-radius: 12px;
+            border-left: 5px solid var(--primary-color);
+        }
+
+        .intro-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 24px;
+        }
+
+        /* Thema's & Standpunten Grid */
+        .themes-section {
+            padding: 80px 0;
+        }
+
+        .themes-section h2 {
+            text-align: center;
+            font-size: 36px;
+            color: var(--primary-color);
+            margin-bottom: 50px;
+        }
+
+        .themes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .theme-card {
+            background-color: var(--text-light);
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .theme-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .theme-card h3 {
+            color: var(--primary-color);
+            font-size: 22px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .theme-card ul {
+            list-style: none;
+        }
+
+        .theme-card li {
+            margin-bottom: 10px;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .theme-card li::before {
+            content: "✓";
+            color: var(--accent-color);
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 60px;
+        }
+
+        footer p {
+            opacity: 0.8;
+            font-size: 14px;
+        }
+
+        /* Mobiele optimalisatie */
+        @media (max-width: 768px) {
+            .intro-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 {
+                font-size: 32px;
+            }
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigatiebalk -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">PWS<span>.</span></a>
+                <ul class="nav-links">
+                    <li><a href="#over-ons">Over Ons</a></li>
+                    <li><a href="#standpunten">Standpunten</a></li>
+                    <li><a href="#contact">Word lid</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Banner -->
+    <section class="hero">
+        <div class="container">
+            <h1>Partij voor Welzijn en Sport</h1>
+            <p>Wij geloven in een samenleving waarin iedereen gelijke kansen krijgt en waarin mensen gezond, gelukkig en veilig kunnen samenleven.</p>
+            <div class="slogan">“Samen gezond, samen sterk.”</div>
+        </div>
+    </section>
+
+    <!-- Kernvisie & Ideologie -->
+    <section id="over-ons" class="intro-section">
+        <div class="container">
+            <h2>Waar wij voor staan</h2>
+            <div class="intro-grid">
+                <div class="intro-card">
+                    <h3>Onze Visie</h3>
+                    <p>De Partij voor Welzijn en Sport (PWS) vindt dat de overheid meer moet investeren in vitale pijlers: sport, mentale gezondheid, betaalbare woningen en sterke, leefbare dorpen en buurten. Iedereen verdient gelijke kansen, ongeacht afkomst of inkomen.</p>
+                </div>
+                <div class="intro-card">
+                    <h3>Politieke Oriëntatie</h3>
+                    <p><strong>Soort Partij:</strong> Links (sociaal)<br>
+                    <strong>Ideologie:</strong> Sociaal-links. Wij zijn ervan overtuigd dat de overheid een actieve en belangrijke rol heeft in het waarborgen en ondersteunen van het welzijn van al haar burgers.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Belangrijkste Thema's -->
+    <section id="standpunten" class="themes-section">
+        <div class="container">
+            <h2>Onze 5 Belangrijkste Thema’s</h2>
+            <div class="themes-grid">
+
+                <!-- Thema 1 -->
+                <div class="theme-card">
+                    <h3>⚽ Sport & Gezondheid</h3>
+                    <ul>
+                        <li>Meer gratis sportmogelijkheden voor jongeren.</li>
+                        <li>Sportclubs krijgen meer subsidie.</li>
+                        <li>Meer sport op scholen.</li>
+                        <li>Sport effectief inzetten tegen stress en overgewicht.</li>
+                    </ul>
+                </div>
+
+                <!-- Thema 2 -->
+                <div class="theme-card">
+                    <h3>🧠 Mentale gezondheid & welzijn</h3>
+                    <ul>
+                        <li>Meer psychologische hulp, specifiek gericht op jongeren.</li>
+                        <li>Kortere wachttijden in de geestelijke gezondheidszorg (GGZ).</li>
+                        <li>Meer gerichte aandacht voor het bestrijden van eenzaamheid.</li>
+                        <li>Mentale gezondheid is net zo belangrijk als lichamelijke gezondheid.</li>
+                    </ul>
+                </div>
+
+                <!-- Thema 3 -->
+                <div class="theme-card">
+                    <h3>🏠 Wonen</h3>
+                    <ul>
+                        <li>Grootschalige bouw van betaalbare huurwoningen.</li>
+                        <li>Starters moeten makkelijker en sneller een huis kunnen kopen.</li>
+                        <li>Strengere aanpak van huisjesmelkers.</li>
+                        <li>Focus op duurzame en energiezuinige woningen.</li>
+                    </ul>
+                </div>
+
+                <!-- Thema 4 -->
+                <div class="theme-card">
+                    <h3>🏡 Dorpen & Gemeenschap</h3>
+                    <ul>
+                        <li>Meer buurthuizen en laagdrempelige ontmoetingsplekken.</li>
+                        <li>Extra financiële steun en waardering voor lokale verenigingen.</li>
+                        <li>Dorpen leefbaar houden met behoud van goede voorzieningen.</li>
+                        <li>Mensen stimuleren om elkaar meer te ontmoeten.</li>
+                    </ul>
+                </div>
+
+                <!-- Thema 5 -->
+                <div class="theme-card">
+                    <h3>📚 Onderwijs & Jongeren</h3>
+                    <ul>
+                        <li>Minder prestatiedruk in het huidige schoolsysteem.</li>
+                        <li>Structureel meer aandacht voor het algehele welzijn op scholen.</li>
+                        <li>Meer ruimte voor sport, creativiteit en kunst in het onderwijs.</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Partij voor Welzijn en Sport (PWS). Alle rechten voorbehouden.</p>
+            <p>Samen gezond, samen sterk.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
